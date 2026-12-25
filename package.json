@@ -1,0 +1,47 @@
+{
+  "name": "zentra",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "zentra": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --import tsx src/index.ts --dev",
+    "start": "node --env-file-if-exists=.env dist/index.js",
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "lint": "eslint src tests",
+    "lint:fix": "npm run lint -- --fix",
+    "format": "prettier --write src tests *.json *.js vitest.config.ts README.md",
+    "format:check": "prettier --check src tests *.json *.js vitest.config.ts README.md",
+    "typecheck": "tsc --noEmit",
+    "pretest": "npm run build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "openai": "^6",
+    "commander": "^14",
+    "chalk": "^5",
+    "zod": "^4",
+    "pino": "^10",
+    "ora": "^9"
+  },
+  "devDependencies": {
+    "typescript": "^5.9",
+    "@types/node": "^22",
+    "tsx": "^4",
+    "eslint": "^9",
+    "typescript-eslint": "^8",
+    "prettier": "^3",
+    "vitest": "^4",
+    "@vitest/coverage-v8": "^4"
+  }
+}
